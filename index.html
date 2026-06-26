@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LITECH Academy</title>
+  <!-- Toastifikation JS -->
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+  <!-- SWIPER JS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
+  <!-- Tailwind CSS -->
+  <script src="./js/tailwind.js"></script>
+  <!-- CSS -->
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+
+<body class="min-h-screen flex flex-col">
+  <header class="bg-blue-400 py-3">
+    <div class="container mx-auto flex justify-between items-center">
+      <a class="text-white text-4xl text-bold" href="#">LITECH</a>
+      <div class="links flex gap-4">
+        <a class="text-white" href="./index.html">HOME</a>
+        <a class="text-white" href="./pages/about.html">ABOUT</a>
+        <a class="text-white" href="./pages/contact.html">CONTACT</a>
+        <a class="text-white" href="./pages/api.html">API</a>
+      </div>
+    </div>
+    <div class="container mx-auto mt-5">
+      <div class="register flex justify-end gap-4">
+        <button id="register-btn"
+          class="bg-blue-700 text-white rounded py-2 px-4 cursor-pointer hover:bg-blue-300 transition duration-300">REGISTER</button>
+        <button id="loginBtn"
+          class="bg-blue-700 text-white rounded py-2 px-4 cursor-pointer hover:bg-blue-300 transition duration-300">LOGIN</button>
+      </div>
+
+      <div id="overlay" class="hidden overlay fixed top-0 left-0 w-full h-full bg-black opacity-80 z-4"></div>
+      <div id="register-modal"
+        class="hidden register max-w-md mx-auto mt-6 bg-white/90 backdrop-blur-md p-6 rounded-lg shadow-lg z-5 fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+        <h2 class="text-2xl font-semibold text-blue-700 mb-4">Ro'yxatdan o'tish</h2>
+        <form id="registerForm" class="grid gap-3" action="">
+          <div>
+            <label for="organizationName" class="block text-sm font-medium text-gray-700 mb-1">Organization Name</label>
+            <input id="organizationName" name="organizationName" type="text" placeholder="Organization"
+              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-300 focus:border-blue-500 outline-none" />
+          </div>
+
+          <div>
+            <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+            <input id="email" name="email" type="email" placeholder="organization@gmail.com"
+              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-300 focus:border-blue-500 outline-none" />
+          </div>
+
+          <div>
+            <label for="login" class="block text-sm font-medium text-gray-700 mb-1">Login (email)</label>
+            <input id="login" name="login" type="email" placeholder="organization@gmail.com"
+              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-300 focus:border-blue-500 outline-none" />
+          </div>
+
+          <div>
+            <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+            <input id="password" name="password" type="password" placeholder="••••••••"
+              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-300 focus:border-blue-500 outline-none" />
+          </div>
+
+          <div>
+            <label for="centerName" class="block text-sm font-medium text-gray-700 mb-1">Center Name</label>
+            <input id="centerName" name="centerName" type="text" placeholder="Center name"
+              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-300 focus:border-blue-500 outline-none" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="firstName" class="block text-sm font-medium text-gray-700 mb-1">First Name</label>
+              <input id="firstName" name="firstName" type="text" placeholder="First name"
+                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-300 focus:border-blue-500 outline-none" />
+            </div>
+            <div>
+              <label for="lastName" class="block text-sm font-medium text-gray-700 mb-1">Last Name</label>
+              <input id="lastName" name="lastName" type="text" placeholder="Last name"
+                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-300 focus:border-blue-500 outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">Phone</label>
+            <input id="phone" name="phone" type="tel" placeholder="+998901234567"
+              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-300 focus:border-blue-500 outline-none" />
+          </div>
+
+          <div class="pt-2">
+            <button type="submit"
+              class="w-full py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition">Register</button>
+          </div>
+        </form>
+      </div>
+
+
+      <div id="overlay2" class="hidden overlay fixed top-0 left-0 w-full h-full bg-black opacity-80 z-4"></div>
+      <div id="login-modal"
+        class="hidden register max-w-md w-full mx-auto mt-6 bg-white/90 backdrop-blur-md p-6 rounded-lg shadow-lg z-5 fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+        <h2 class="text-2xl font-semibold text-blue-700 mb-4">Ro'yxatdan o'tish</h2>
+        <form id="registerForm2" class="grid gap-3" action="" method="post">
+          <div>
+            <label for="login2" class="block text-sm font-medium text-gray-700 mb-1">Login (email)</label>
+            <input id="login2" name="login2" type="email" placeholder="organization@gmail.com"
+              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-300 focus:border-blue-500 outline-none" />
+          </div>
+          <div>
+            <label for="password2" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+            <input id="password2" name="password2" type="password" placeholder="••••••••"
+              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-300 focus:border-blue-500 outline-none" />
+          </div>
+          <div class="pt-2">
+            <button type="submit"
+              class="w-full py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition">Register</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <div id="loading" class="z-50 fixed top-0 left-0 w-full h-full bg-black opacity-90 flex justify-center items-center text-5xl text-white">
+    <img width="250" src="../images/loading.gif" alt="">
+  </div>
+
+  <main class="grow">
+    <section>
+      <!-- Slider main container -->
+      <div class="swiper h-[400px]">
+        <!-- Additional required wrapper -->
+        <div class="swiper-wrapper">
+          <!-- Slides -->
+          <div class="swiper-slide relative">
+            <img class="absolute z-3 opacity-75" src="https://picsum.photos/1700/550?random=1" alt="">
+            <div class="absolute z-5 w-2xl p-15 flex flex-col gap-3 items-start">
+              <h1 class="text-3xl text-white">SLIDE 1</h1>
+              <p class="text-white">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Culpa eveniet impedit
+                accusamus illum tempora ipsum iusto? Esse nihil eius quo possimus officiis veritatis, quibusdam est?</p>
+              <button class="py-2 px-4 bg-blue-400 rounded text-white">Read More...</button>
+            </div>
+          </div>
+          <div class="swiper-slide relative">
+            <img class="absolute z-3 opacity-75" src="https://picsum.photos/1700/550?random=2" alt="">
+            <div class="absolute z-5 w-2xl p-15 flex flex-col gap-3 items-start">
+              <h1 class="text-3xl text-white">SLIDE 2</h1>
+              <p class="text-white">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Culpa eveniet impedit
+                accusamus illum tempora ipsum iusto? Esse nihil eius quo possimus officiis veritatis, quibusdam est?</p>
+              <button class="py-2 px-4 bg-blue-400 rounded text-white">Read More...</button>
+            </div>
+          </div>
+          <div class="swiper-slide relative">
+            <img class="absolute z-3 opacity-75" src="https://picsum.photos/1700/550?random=3" alt="">
+            <div class="absolute z-5 w-2xl p-15 flex flex-col gap-3 items-start">
+              <h1 class="text-3xl text-white">SLIDE 3</h1>
+              <p class="text-white">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Culpa eveniet impedit
+                accusamus illum tempora ipsum iusto? Esse nihil eius quo possimus officiis veritatis, quibusdam est?</p>
+              <button class="py-2 px-4 bg-blue-400 rounded text-white">Read More...</button>
+            </div>
+          </div>
+        </div>
+        <!-- If we need pagination -->
+        <div class="swiper-pagination"></div>
+
+        <!-- If we need navigation buttons -->
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+      </div>
+    </section>
+
+    <section class="py-10">
+      <div class="container mx-auto">
+        <h1 class="text-blue-600 text-center text-3xl mb-10">FACE STORE API PRODUCTS</h1>
+        <div class="swiper mySwiper2">
+          <div id="products" class="swiper-wrapper">
+          </div>
+          <div class="swiper-button-next"></div>
+          <div class="swiper-button-prev"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-10 bg-gray-200 my-10">
+      <div class="container mx-auto">
+        <h1 class="text-blue-600 text-center text-3xl mb-10">DUMMY JSON PRODUCTS</h1>
+
+        <div id="dummyjson" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 px-4">
+        </div>
+        <div id="pagination" class="mt-8 flex flex-wrap items-center justify-center gap-2">
+          <button class="pagination-button rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100">Previous</button>
+         <div id="pagination-items">
+          
+         </div>
+          <button class="pagination-button rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100">Next</button>
+        </div>
+      </div>
+    </section>
+
+
+  </main>
+
+  <footer class="bg-blue-400 py-4">
+    <h1 class="text-center text-white text-3xl">Copyright by LITECH Academy</h1>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('loading').classList.add('hidden');
+    });
+  </script>
+
+  <!-- Toastifikation -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+  <script src="./js/toastification.js"></script>
+  <!-- Swiper JS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+  <script src="./js/swiper.js"></script>
+  <script src="./js/auth.js"></script>
+  <script src="./js/products.js"></script>
+</body>
+
+</html>
